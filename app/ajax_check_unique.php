@@ -42,6 +42,10 @@
 	if(!$pk) exit();
 	$spk = makeSafe($pk, false);
 
+	/* validate field name against table schema to prevent identifier injection */
+	$valid_fields = get_table_fields($table->raw);
+	if(!isset($valid_fields[$field->raw])) exit();
+
 	/* check if value exists in records other than the current record */
 	$where = "`{$field->sql}`='{$value->sql}'";
 	if($id->raw) { // existing record to be excluded from search
